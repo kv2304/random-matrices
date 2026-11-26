@@ -17,3 +17,15 @@ def gue(N, rng):
     return H
 
 
+def poisson(N, rng):
+    """Sample N sorted uncorrelated levels as a no-repulsion (Poisson) baseline"""
+    return np.sort(rng.uniform(0, 1, N))
+
+
+def wigner(N, rng):
+    """Sample an NxN real symmetric Wigner matrix with independent ±1 entries (non-Gaussian)"""
+    A = rng.choice([-1.0, 1.0], size=(N, N))
+    H = (np.triu(A) + np.triu(A, 1).T) / np.sqrt(N)
+    return H
+
+
