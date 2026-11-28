@@ -1,1 +1,15 @@
 """Spectral statistics and reference curves: gap ratios, semicircle, ratio surmise."""
+
+import numpy as np
+
+
+def semicircle(lmbda):
+    """Wigner semicircle density on [-2, 2], zero outside"""
+    lmbda = np.clip(lmbda, -2, 2)
+    return np.sqrt(4 - lmbda**2) / (2 * np.pi)
+
+
+def semicircle_cdf(lmbda):
+    """Cumulative distribution of the Wigner semicircle, 0 below -2 and 1 above 2"""
+    lmbda = np.clip(lmbda, -2, 2)
+    return 0.5 + lmbda * np.sqrt(4 - lmbda**2) / (4 * np.pi) + np.arcsin(lmbda / 2) / np.pi
