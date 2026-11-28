@@ -13,3 +13,10 @@ def semicircle_cdf(lmbda):
     """Cumulative distribution of the Wigner semicircle, 0 below -2 and 1 above 2"""
     lmbda = np.clip(lmbda, -2, 2)
     return 0.5 + lmbda * np.sqrt(4 - lmbda**2) / (4 * np.pi) + np.arcsin(lmbda / 2) / np.pi
+
+
+def gap_ratios(lmbda):
+    """Ratios min/max of consecutive level spacings from a sorted spectrum"""
+    s = np.diff(lmbda)
+    return np.minimum(s[:-1], s[1:]) / np.maximum(s[:-1], s[1:])
+
